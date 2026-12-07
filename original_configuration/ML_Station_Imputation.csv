@@ -1,0 +1,4 @@
+﻿Raw_rows,Removed_invalid_date,Duplicate_hour_rows,Rows_after_date_filter,Observed_PM10_rows,Missing_PM10_rows,First_timestamp,Last_timestamp,Station,Test_start,Imputation_fit_end,Imputation_train_rows,Imputation_test_rows,Imputation_model,Imputation_CV_RMSE,Imputation_parameters
+38510,0,0,38510,31915,6595,2022-01-24,2026-06-16 13:00:00,Aliaga,2025-06-16 13:00:00,2025-06-15 13:00:00,29725,8785,XGBoost,27.8318782473347,"{""n_estimators"": 100, ""max_depth"": 3, ""learning_rate"": 0.01}"
+38510,0,0,38510,29775,8735,2022-01-24,2026-06-16 13:00:00,Bornova,2025-06-16 13:00:00,2025-06-15 13:00:00,29725,8785,ExtraTrees,27.1258404858252,"{""n_estimators"": 300, ""min_samples_split"": 10, ""max_depth"": 10}"
+38510,0,0,38510,33204,5306,2022-01-24,2026-06-16 13:00:00,Menemen,2025-06-16 13:00:00,2025-06-15 13:00:00,29725,8785,ExtraTrees,31.36792882701747,"{""n_estimators"": 200, ""min_samples_split"": 10, ""max_depth"": 10}"

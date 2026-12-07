@@ -1,0 +1,45 @@
+﻿Key,Value
+Config_Fingerprint,3dc290ed02eefb446120725346bb43cdb5c194649600fa8a9522b2fabfb09455
+Config_Schema_Version,2026-08-31-v2-sarimax-convergence-controlled
+Problem,Direct-horizon PM10 SARIMAX forecasting
+Forecast_Horizons_h,"[1, 3, 6, 24]"
+Outer_Split,"Final calendar year, chronological by target time"
+Test_Years,1
+Future_Target_Imputed,False
+Endogenous_Missing_Handling,Observed PM10 retained; missing endogenous hours handled by state-space filtering and excluded from metrics
+Imputation_Selection,Read selected model and parameters from ML diagnostics; RandomizedSearchCV not repeated
+Imputation_Application,Variable-specific models fitted before the earliest 24-h test issue-time boundary and applied forward
+Current_PM10_Exogenous,1
+Raw_Features,"[""SO2"", ""CO"", ""NO2"", ""NOX"", ""NO"", ""O3"", ""Temp"", ""Humidity"", ""Pressure"", ""Windspeed"", ""Winddirection""]"
+Cyclic_Features,"[""Hour_sin"", ""Hour_cos"", ""DOW_sin"", ""DOW_cos"", ""DOY_sin"", ""DOY_cos"", ""WindDir_sin"", ""WindDir_cos"", ""Wind_u"", ""Wind_v""]"
+Exogenous_Specification,parsimonious
+A_Priori_Redundant_Features_Dropped,"[""NOX"", ""Winddirection"", ""Wind_u"", ""Wind_v""]"
+Training_Only_Correlation_Filter,1
+Maximum_Absolute_Exogenous_Correlation,0.995
+Minimum_Exogenous_Standard_Deviation,1e-08
+Exogenous_Scaling,StandardScaler fitted on each training block only
+SARIMAX_Formulation,Target PM10(t+h) with issue-time t exogenous features; separate model per station and horizon
+Evaluation_Mode,Fixed final-year holdout; direct horizon
+Run_Order_Search,1
+Order_Selection_Criterion,BIC
+Order_Search_Tail_Days,90
+Order_Search_Maxiter,200
+Order_Search_Optimizers,"[""lbfgs"", ""powell""]"
+Final_Fit_Maxiter,500
+Final_Fit_Optimizers,"[""lbfgs"", ""powell"", ""bfgs""]"
+Convergence_Required,1
+Invalid_Fixed_Fallback_Allowed,False
+SARIMAX_Candidates,"[[[1, 0, 0], [0, 0, 0, 0]], [[2, 0, 0], [0, 0, 0, 0]], [[1, 0, 1], [0, 0, 0, 0]], [[1, 0, 0], [1, 0, 0, 24]], [[2, 0, 0], [1, 0, 0, 24]], [[1, 0, 1], [1, 0, 0, 24]]]"
+Fixed_Order,"[1, 0, 1]"
+Fixed_Seasonal_Order,"[1, 0, 0, 24]"
+Trend,c
+Enforce_Stationarity,1
+Enforce_Invertibility,1
+Concentrate_Scale,1
+Ljung_Box_Lags,"[24, 48]"
+Condition_Number_Warning_Threshold,100000000
+Clip_Negative_Forecasts,1
+Prediction_Intervals,1
+Prediction_Interval_Alpha,0.05
+Random_State,42
+Source_Files,"{""Aliaga"": {""name"": ""Aliaga_Station_Data.xlsx"", ""size_bytes"": 3231052, ""sha256"": ""739e8a4751c2231a43f286c3dd9d99f1bec427de8f77f6676c5534a009ec0956""}, ""Bornova"": {""name"": ""Bornova_Station_Data.xlsx"", ""size_bytes"": 3212835, ""sha256"": ""9f4b8888587c31c4ca3103e99f6776c86958c504da8c6bb4e6da068807bf64dc""}, ""Menemen"": {""name"": ""Menemen_Station_Data.xlsx"", ""size_bytes"": 3311504, ""sha256"": ""f5d7953fe8538482cc223c8e25e7625b05fcc5784cfe95d049f2ddb483f8ab60""}, ""ML_Diagnostics"": {""name"": ""PM10_Future_1_3_6_24h_Forecast_Diagnostics.xlsx"", ""size_bytes"": 30493313, ""sha256"": ""343a208254fb98cc7560b75840f8dd44be5b65f11def4a4094da7dd60ef575e2""}}"

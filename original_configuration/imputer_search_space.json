@@ -1,0 +1,74 @@
+{
+  "HistGradientBoosting": {
+    "max_iter": [
+      100,
+      200,
+      300
+    ],
+    "learning_rate": [
+      0.01,
+      0.2
+    ],
+    "learning_rate_sampling": "10 equally spaced values, inclusive",
+    "max_depth": [
+      null,
+      5,
+      10,
+      15
+    ]
+  },
+  "RandomForest": {
+    "n_estimators": [
+      100,
+      200,
+      300
+    ],
+    "max_depth": [
+      null,
+      10,
+      20,
+      30
+    ],
+    "min_samples_split": [
+      2,
+      5,
+      10
+    ]
+  },
+  "ExtraTrees": {
+    "n_estimators": [
+      100,
+      200,
+      300
+    ],
+    "max_depth": [
+      null,
+      10,
+      20,
+      30
+    ],
+    "min_samples_split": [
+      2,
+      5,
+      10
+    ]
+  },
+  "XGBoost": {
+    "n_estimators": [
+      100,
+      200,
+      300
+    ],
+    "learning_rate": [
+      0.01,
+      0.2
+    ],
+    "learning_rate_sampling": "10 equally spaced values, inclusive",
+    "max_depth": [
+      3,
+      5,
+      7,
+      9
+    ]
+  }
+}

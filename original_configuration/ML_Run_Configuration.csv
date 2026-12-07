@@ -1,0 +1,24 @@
+﻿Key,Value
+Config_Fingerprint,0a276d426f0f039cd573282274555b423ea9e86f24c98f2ec100dfa725759ff3
+Config_Schema_Version,2026-08-26-v2-future-specific-figures-persistence
+Problem,PM10 future forecasting
+Forecast_Horizons_h,"[1, 3, 6, 24]"
+Outer_Split,"Final calendar year, chronological by target time"
+Test_Years,1
+Current_PM10_Predictor,1
+Future_Target_Imputed,False
+Persistence_Benchmark,PM10(t+h) = PM10(t)
+Imputation_Selection,RandomizedSearchCV + TimeSeriesSplit on pre-test PM10
+Imputation_Application,Target-specific models fit before the earliest 24-h test issue time; then applied forward
+Imputation_Search_Iterations,20
+Model_CV,TimeSeriesSplit
+CV_Splits,5
+Bayes_Iterations,30
+Base_Models,"[""ExtraTrees"", ""XGBoost"", ""LightGBM"", ""HistGB""]"
+Raw_Features,"[""SO2"", ""CO"", ""NO2"", ""NOX"", ""NO"", ""O3"", ""Temp"", ""Humidity"", ""Pressure"", ""Windspeed"", ""Winddirection""]"
+Cyclic_Features,"[""Hour_sin"", ""Hour_cos"", ""DOW_sin"", ""DOW_cos"", ""DOY_sin"", ""DOY_cos"", ""WindDir_sin"", ""WindDir_cos"", ""Wind_u"", ""Wind_v""]"
+Random_State,42
+Figure_DPI,600
+Forecast_Figures,"[""RMSE/MAE/R2 curves across horizons"", ""Full-test-year daily measured vs stacking vs persistence"", ""Peak-event 30-day hourly measured vs stacking vs persistence""]"
+Peak_Event_Window_Days,30
+Source_Files,"{""Aliaga"": {""path"": ""Aliaga_Station_Data.xlsx"", ""size_bytes"": 3231052, ""sha256"": ""739e8a4751c2231a43f286c3dd9d99f1bec427de8f77f6676c5534a009ec0956""}, ""Bornova"": {""path"": ""Bornova_Station_Data.xlsx"", ""size_bytes"": 3212835, ""sha256"": ""9f4b8888587c31c4ca3103e99f6776c86958c504da8c6bb4e6da068807bf64dc""}, ""Menemen"": {""path"": ""Menemen_Station_Data.xlsx"", ""size_bytes"": 3311504, ""sha256"": ""f5d7953fe8538482cc223c8e25e7625b05fcc5784cfe95d049f2ddb483f8ab60""}}"
