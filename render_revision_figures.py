@@ -344,8 +344,11 @@ def main():
     scores(original)
     use = [*KEYS, "Actual_PM10","Pred_Stacking","Pred_Persistence"]
     if BUNDLE_INPUTS.is_dir():
-        left = pd.read_csv(BUNDLE_INPUTS / "original_ml_trajectory_rows.csv.gz",
-                           usecols=use, parse_dates=["Issue_Time", "Target_Time"])
+        trajectory_file = BUNDLE_INPUTS / "original_ml_trajectory_rows.csv"
+        if not trajectory_file.is_file():
+            trajectory_file = trajectory_file.with_suffix(".csv.gz")
+        left = pd.read_csv(trajectory_file, usecols=use,
+                           parse_dates=["Issue_Time", "Target_Time"])
     else:
         left = ml.parse("Test_Predictions",usecols=use)
     right = sar.parse("Test_Predictions",usecols=[*KEYS, "Actual_PM10","Pred_SARIMAX"])
